@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f7f2">
+	<title>Spendly — Expenses, in focus</title>
+	<style>
+		:root{--ink:#1f2c24;--muted:#87928a;--green:#c9f36a;--dark:#20342a;--line:#edf0eb;--bg:#f6f7f3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}.layout{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:230px 1fr}aside{background:white;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column}.brand{font-size:21px;font-weight:800;letter-spacing:-1px;padding:0 12px 42px}.brand span{display:inline-grid;place-items:center;background:var(--green);width:29px;height:29px;border-radius:9px;margin-right:8px}.caption{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a0aaa3;padding:0 12px 12px}.nav{display:grid;gap:5px}.nav a{text-decoration:none;color:#78847c;font-weight:600;padding:12px;border-radius:10px}.nav a:hover,.nav a.current{color:var(--ink);background:#f2f5ee}.nav a span{display:inline-block;width:25px;font-size:16px}.bottom{margin-top:auto}.promo{background:#f3f6ee;border-radius:15px;padding:17px;margin:0 3px 22px}.promo .spark{display:grid;place-items:center;width:31px;height:31px;background:var(--green);border-radius:9px;margin-bottom:12px}.promo strong{font-size:13px}.promo p{font-size:11px;line-height:1.6;color:var(--muted)}.promo button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--dark);color:white;font-weight:700}.user{border-top:1px solid var(--line);padding:18px 5px 0;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#eed4c1;color:#754d38;font-weight:700}.user small{display:block;color:var(--muted);margin-top:4px}.dots{margin-left:auto;color:var(--muted)}main{padding:33px 44px;min-width:0}.topbar,.actions,.hello,.cardhead,.panelhead{display:flex;align-items:center;justify-content:space-between}.topbar{margin-bottom:34px;color:#8a958d;font-size:12px}.topbar b{color:#39473e}.top-actions{display:flex;gap:9px}.date,.iconbtn,.select{background:white;border:1px solid #e8ede7;border-radius:10px;padding:10px 12px;color:#58645c;font-size:12px}.iconbtn{width:38px;height:38px}.hello{align-items:flex-end;margin-bottom:22px}.eyebrow{font-size:11px;color:#8c978f;margin:0 0 8px}.hello h1{font-size:29px;letter-spacing:-1.3px;margin:0}.hello h1 em{font-style:normal;color:#a7c951}.actions{gap:9px}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700;font-size:12px}.light{background:white;border:1px solid #e8ede7;color:#455249}.primary{background:var(--dark);color:white}.primary b{color:var(--green);font-size:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px}.card{padding:18px 20px;min-height:139px}.cardhead{font-size:12px;color:#78847c;font-weight:600}.cardhead i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#f2f5ef;font-size:15px}.amount{font-size:27px;font-weight:800;letter-spacing:-1px;margin:14px 0 7px}.trend{font-size:11px;color:#8c978f}.good{color:#459568;font-weight:700}.bad{color:#d67b68;font-weight:700}.featured{background:var(--dark);color:white;border:0;position:relative;overflow:hidden}.featured:after{content:'';position:absolute;width:135px;height:135px;border:1px solid #ffffff20;border-radius:50%;right:-30px;bottom:-75px;box-shadow:0 0 0 20px #ffffff08,0 0 0 40px #ffffff08}.featured .cardhead{color:#c3cdc5}.featured .cardhead i{background:#ffffff18;color:var(--green)}.featured .trend{color:#c3cdc5}.columns{display:grid;grid-template-columns:1.55fr 1fr;gap:15px}.panel{padding:20px}.panel h2{font-size:15px;margin:0 0 5px;letter-spacing:-.3px}.sub{color:#929c95;font-size:11px}.select{padding:8px 10px}.chart{height:215px;margin-top:18px}.chart svg{width:100%;height:100%;overflow:visible}.gridline{stroke:#edf1eb;stroke-width:1}.axis{fill:#98a29b;font:10px 'Segoe UI',sans-serif}.area{fill:url(#fade)}.line{fill:none;stroke:#9ac649;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.legend{display:flex;justify-content:center;gap:20px;color:#87928a;font-size:10px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a4cf56;margin-right:6px}.legend span+span i{background:#d3c9f1}.budgetbody{display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 0 18px}.donut{width:130px;height:130px;flex:none;border-radius:50%;background:conic-gradient(#c9f36a 0 42%,#9dc8ef 42% 65%,#c9b9f4 65% 81%,#ffb998 81% 92%,#eef1ed 92%);display:grid;place-items:center;position:relative}.donut:before{content:'';position:absolute;inset:13px;background:#fff;border-radius:50%}.donut div{z-index:1;text-align:center}.donut strong{display:block;font-size:19px}.donut small{font-size:10px;color:#929c95}.budgetlist{display:grid;gap:12px;flex:1}.budgetitem{display:flex;align-items:center;gap:7px;font-size:10px;color:#69756d;white-space:nowrap}.budgetitem i{width:8px;height:8px;border-radius:3px;background:#c9f36a}.budgetitem:nth-child(2) i{background:#9dc8ef}.budgetitem:nth-child(3) i{background:#c9b9f4}.budgetitem:nth-child(4) i{background:#ffb998}.budgetitem b{margin-left:auto;color:#39473e;font-size:10px}.budgetfoot{border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;color:#89948c;font-size:11px}.budgetfoot b{color:#39473e}.transactions{margin-top:15px}.transactionhead{margin-bottom:12px}.view{border:0;background:none;color:#779b3a;font-size:11px;font-weight:700}.table{width:100%;border-collapse:collapse}.table th{text-align:left;padding:9px 7px;border-bottom:1px solid #eff1ed;color:#9aa39d;font-size:9px;font-weight:600}.table td{padding:11px 7px;border-bottom:1px solid #f3f5f2;color:#69756d;font-size:11px}.table tr:last-child td{border:0}.merchant{color:#344239!important;font-weight:700;white-space:nowrap}.merchant i{display:inline-grid;place-items:center;width:29px;height:29px;margin-right:8px;border-radius:9px;background:#f2f4f0;font-style:normal;vertical-align:middle}.tag{background:#f4f6f2;border-radius:5px;padding:5px 7px;font-size:10px;white-space:nowrap}.status{color:#4d9b70;font-size:10px;white-space:nowrap}.spent{text-align:right;font-weight:700;color:#354239!important;white-space:nowrap}@media(max-width:1000px){main{padding:27px 24px}.layout{grid-template-columns:205px 1fr}.columns{grid-template-columns:1fr}.budgetbody{justify-content:flex-start}.budgetlist{grid-template-columns:repeat(2,1fr)}.donut{margin-left:9%}}@media(max-width:680px){.layout{display:block}aside{display:none}main{padding:19px 14px}.topbar{margin-bottom:25px}.hello{align-items:flex-start;gap:14px;flex-direction:column}.hello h1{font-size:25px}.actions{width:100%}.actions .btn{flex:1;padding:11px 8px}.cards{grid-template-columns:1fr;gap:9px}.card{min-height:116px;padding:15px 18px}.amount{margin:8px 0 6px}.columns{gap:11px}.panel{padding:16px}.budgetbody{gap:14px}.donut{width:110px;height:110px;margin:0}.budgetlist{gap:10px}.chart{height:185px}.transactions{overflow-x:auto}.table{min-width:570px}.date{padding:9px;font-size:11px}}
+	</style>
+	<style>
+		.actions a.btn{display:inline-flex;align-items:center;text-decoration:none}
+		.cards{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.cards{grid-template-columns:1fr}}
+		.featured .view{color:var(--green)}.featured .monthly-card-value.is-negative{color:#ffb998}.featured .monthly-card-value.is-unavailable{font-size:17px;letter-spacing:0}.monthly-card-copy{position:relative;z-index:1}.month-nav{position:relative;z-index:1}.budget-kpi-footer{position:relative;z-index:1;margin-top:8px}
+		.chart-panel{margin-bottom:15px}.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.chart-controls{display:flex;gap:6px;flex-wrap:wrap}.chart-controls button{border:1px solid #e8ede7;border-radius:8px;background:#fff;color:#69756d;padding:8px 10px;font:600 11px 'Segoe UI',Arial,sans-serif;cursor:pointer}.chart-controls button[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:white}.chart-controls button:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}.chart-summary{margin:14px 0 0;color:#69756d;font-size:12px}.chart-summary strong{color:var(--ink)}.chart-tooltip{min-height:16px;margin:8px 0 0;color:#69756d;font-size:11px}.spending-chart{display:block;width:100%;height:250px;margin-top:8px;overflow:visible}.chart-gridline{stroke:#edf1eb;stroke-width:1}.chart-axis{fill:#98a29b;font:10px 'Segoe UI',sans-serif}.chart-bar{fill:#a4cf56;rx:4;transition:fill .15s ease}.chart-bar:hover,.chart-bar:focus{fill:#779b3a;outline:none}.chart-empty{fill:#929c95;font:12px 'Segoe UI',sans-serif;text-anchor:middle}.chart-panel .chart{height:auto;margin-top:0}.chart-panel .chart svg{height:auto;overflow:visible}@media(max-width:680px){.chart-head{flex-direction:column;align-items:stretch}.spending-chart{height:220px}.chart-panel{padding:16px}}
+		.chart-content{touch-action:pan-y;cursor:grab}.chart-content.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}.chart-content.is-dragging *{-webkit-user-select:none;user-select:none}
+		.monthly-card{touch-action:pan-y;cursor:grab}.monthly-card.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}.monthly-card.is-dragging *{-webkit-user-select:none;user-select:none}.monthly-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.monthly-card-copy{min-width:0}.monthly-card-copy .cardhead{justify-content:flex-start}.month-nav{display:flex;gap:4px;flex-shrink:0}.month-nav button{width:27px;height:27px;padding:0;border:1px solid #e8ede7;border-radius:8px;background:#f8faf6;color:#58645c;font-size:17px;line-height:1;cursor:pointer;transition:background .16s ease,transform .16s ease}.month-nav button:hover:not(:disabled){background:#eef6df;transform:translateY(-1px)}.month-nav button:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}.month-nav button:disabled{opacity:.38;cursor:not-allowed}.monthly-card-copy .amount{margin-top:14px}
+		@view-transition{navigation:auto}
+		::view-transition-old(root){animation:page-exit 260ms cubic-bezier(.4,0,.2,1) both}
+		::view-transition-new(root){animation:page-enter 420ms cubic-bezier(.22,.75,.2,1) both}
+		@keyframes page-exit{to{opacity:0;transform:translateY(-6px) scale(.995)}}
+		@keyframes page-enter{from{opacity:0;transform:translateY(10px) scale(.99)}}
+		@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+	</style>
+	<link rel="stylesheet" href="{{ url_for('static', filename='currency.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+	<style>
+		.chart-tools{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+		.chart-month-controls{display:flex;align-items:center;gap:8px}
+		.chart-month-controls button,.date-range-form button,.chart-month-view{min-height:34px;border:1px solid #e8ede7;border-radius:8px;background:#fff;color:#455249;padding:7px 10px;font:600 11px 'Segoe UI',Arial,sans-serif;cursor:pointer}
+		.chart-month-controls button{width:34px;padding:0;font-size:19px}
+		.chart-month-controls button:disabled{opacity:.4;cursor:not-allowed}
+		#chart-period{min-width:120px;color:#39473e;font-size:12px;font-weight:700;text-align:center}
+		.date-range-tools{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+		.date-range-form{display:flex;align-items:flex-end;gap:7px}
+		.date-range-form label{display:grid;gap:4px;color:#69756d;font-size:10px;font-weight:600}
+		.date-range-form input{width:132px;height:34px;border:1px solid #e8ede7;border-radius:8px;padding:6px;color:#455249;font:11px 'Segoe UI',Arial,sans-serif}
+		.chart-month-controls button:focus-visible,.date-range-form button:focus-visible,.chart-month-view:focus-visible,.date-range-form input:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}
+		.date-range-error{min-height:0;margin:0;color:#b42318;font-size:11px}
+		.chart-panel [hidden]{display:none!important}
+		@media(max-width:680px){.chart-tools{justify-content:flex-start;flex-direction:column}.date-range-tools{align-items:flex-start}.date-range-form{flex-wrap:wrap}.date-range-form input{width:120px}}
+	</style>
+</head>
+<body>
+	<div class="layout">
+		<aside><div class="brand"><span>↗</span>spendly</div><div class="caption">Workspace</div>
+			<nav class="nav"><a class="current" href="#overview"><span>▦</span>Overview</a><a href="/show_expenses"><span>⇄</span>Transactions</a><a href="/budget"><span>◉</span>Budgets</a></nav>
+		</aside>
+		<main id="overview">
+			<header class="topbar"><div>Workspace &nbsp;/&nbsp; <b>Overview</b></div><div class="top-actions"><span class="date">▦ &nbsp; {{ current_month }}</span><label class="currency-picker" title="Changes display only; amounts are not converted"><span class="currency-picker-label">Currency</span><select id="currency-selector" aria-label="Display currency; amounts are not converted"><option value="USD">USD</option><option value="LKR">LKR</option></select></label></div></header>
+			<section class="hello"><div><p class="eyebrow" id="current-date"></p><h1>Your expense summary <em>✳</em></h1></div><div class="actions"><a class="btn light" href="/show_expenses">View expenses</a></div></section>
+			<script>
+				const today = new Date();
+				const formattedDate = today.toLocaleDateString('en-US', {
+					weekday: 'long',
+					month: 'long',
+					day: '2-digit',
+					year: 'numeric'
+				}).toUpperCase();
+				document.getElementById('current-date').textContent = formattedDate;
+			</script>
+			<section class="cards" aria-label="Financial summary">
+				<article class="card featured monthly-card" id="monthly-savings-card" data-current-month="{{ current_month_key }}" data-current-title="Savings this month" data-month-title="Saved amount" data-metric="saved" data-empty-value="No budget set" data-label-prefix="Budget minus expenses">
+					<div class="monthly-card-head">
+						<div class="monthly-card-copy" id="monthly-savings-summary" aria-live="polite" aria-atomic="true">
+							<div class="cardhead"><span class="monthly-card-title">Savings this month</span><i>↗</i></div>
+							{% if current_savings is not none %}
+							<div class="amount monthly-card-value" data-currency-amount="{{ current_savings }}">${{ '%.2f'|format(current_savings) }}</div>
+							{% else %}
+							<div class="amount monthly-card-value is-unavailable">No budget set</div>
+							{% endif %}
+							<div class="trend monthly-card-label">Budget minus expenses · {{ current_month }}</div>
+						</div>
+						<div class="month-nav" role="group" aria-label="Browse monthly savings">
+							<button type="button" class="month-nav-previous" aria-label="Show previous month with a saved budget" title="Previous month with a saved budget" disabled>‹</button>
+							<button type="button" class="month-nav-next" aria-label="Show next month with a saved budget" title="Next month with a saved budget" disabled>›</button>
+						</div>
+					</div>
+					<div class="budget-kpi-footer"><a class="view" href="/budget">Manage budgets →</a></div>
+				</article>
+				<article class="card"><div class="cardhead">Total expenses <i>◈</i></div><div class="amount" data-currency-amount="{{ total_expenses }}">${{ '%.2f'|format(total_expenses|float) }}</div><div class="trend">Across all recorded transactions</div></article>
+				<article class="card monthly-card" id="monthly-transactions-card" data-current-month="{{ current_month_key }}" data-current-title="Transactions this month" data-month-title="Monthly transactions" data-metric="count">
+					<div class="monthly-card-head">
+						<div class="monthly-card-copy" id="monthly-transactions-summary" aria-live="polite" aria-atomic="true">
+							<div class="cardhead"><span class="monthly-card-title">Transactions this month</span></div>
+							<div class="amount monthly-card-value" id="monthly-transactions-value">{{ monthly_transaction_count }}</div>
+							<div class="trend monthly-card-label">For {{ current_month }}</div>
+						</div>
+						<div class="month-nav" role="group" aria-label="Browse months with transactions">
+							<button type="button" class="month-nav-previous" aria-label="Show previous month with transactions" title="Previous month with transactions" disabled>‹</button>
+							<button type="button" class="month-nav-next" aria-label="Show next month with transactions" title="Next month with transactions" disabled>›</button>
+						</div>
+					</div>
+				</article>
+				<article class="card monthly-card" id="monthly-expenses-card" data-current-month="{{ current_month_key }}" data-current-title="Expenses this month" data-month-title="Monthly expenses" data-metric="amount">
+					<div class="monthly-card-head">
+						<div class="monthly-card-copy" id="monthly-expenses-summary" aria-live="polite" aria-atomic="true">
+							<div class="cardhead"><span class="monthly-card-title" id="monthly-expenses-title">Expenses this month</span></div>
+							<div class="amount monthly-card-value" id="monthly-expenses-value" data-currency-amount="{{ monthly_expenses }}">${{ '%.2f'|format(monthly_expenses|float) }}</div>
+							<div class="trend monthly-card-label" id="monthly-expenses-label">For {{ current_month }}</div>
+						</div>
+						<div class="month-nav" role="group" aria-label="Browse months with expenses">
+							<button type="button" class="month-nav-previous" id="previous-spending-month" aria-label="Show previous month with expenses" title="Previous month with expenses" disabled>‹</button>
+							<button type="button" class="month-nav-next" id="next-spending-month" aria-label="Show next month with expenses" title="Next month with expenses" disabled>›</button>
+						</div>
+					</div>
+				</article>
+			</section>
+			<section class="panel chart-panel" aria-labelledby="spending-chart-title">
+				<div class="chart-head">
+					<div>
+						<h2 id="spending-chart-title">Spending over time</h2>
+						<div class="sub">Monthly spending · swipe to browse months</div>
+					</div>
+					<div class="chart-tools">
+						<nav class="chart-month-controls" id="chart-month-controls" aria-label="Browse spending months">
+							<button type="button" id="previous-spending-chart-month" aria-label="Previous month">‹</button>
+							<span id="chart-period" data-current-month="{{ current_month_key }}">{{ current_month }}</span>
+							<button type="button" id="next-spending-chart-month" aria-label="Next month">›</button>
+						</nav>
+						<div class="date-range-tools">
+							<button class="chart-month-view" id="show-date-range" type="button">Date range</button>
+							<form class="date-range-form" id="date-range-form" hidden>
+								<label for="range-start">From
+									<input type="date" id="range-start" required>
+								</label>
+								<label for="range-end">To
+									<input type="date" id="range-end" required>
+								</label>
+								<button type="submit">Apply range</button>
+							</form>
+							<p class="date-range-error" id="date-range-error" role="status" hidden></p>
+							<button class="chart-month-view" id="chart-month-view" type="button" hidden>Month view</button>
+						</div>
+					</div>
+				</div>
+				<div class="chart-content" id="chart-content">
+					<p class="chart-summary" id="chart-summary" aria-live="polite"></p>
+					<svg class="spending-chart" id="spending-chart" viewBox="0 0 760 250" role="img" aria-labelledby="spending-chart-title chart-summary"></svg>
+					<p class="chart-tooltip" id="chart-tooltip" aria-live="polite">Hover over or focus a bar to see its amount.</p>
+				</div>
+				<script id="spending-data" type="application/json">{{ spending_by_date|tojson }}</script>
+				<script id="monthly-summary-data" type="application/json">{{ monthly_summaries|tojson }}</script>
+				<script id="monthly-savings-data" type="application/json">{{ monthly_savings|tojson }}</script>
+			</section>
+			<section class="panel transactions" id="transactions"><div class="panelhead transactionhead"><div><h2>Recent expenses</h2><div class="sub">Your latest recorded transactions</div></div><a class="view" href="/show_expenses">View all expenses →</a></div>
+				<table class="table"><thead><tr><th>DESCRIPTION</th><th>DATE</th><th style="text-align:right">AMOUNT</th></tr></thead><tbody>
+					{% if recent_expenses %}
+					{% for expense in recent_expenses %}
+					<tr>
+						<td class="merchant"><i>↗</i>{{ expense.description }}</td>
+						<td>{{ expense.date }}</td>
+						<td class="spent" data-currency-amount="{{ (expense.amount|float|abs) }}" data-currency-prefix="−">−${{ '%.2f'|format((expense.amount|float|abs)) }}</td>
+					</tr>
+					{% endfor %}
+					{% else %}
+					<tr><td colspan="3" class="sub">No expenses recorded yet. Select View expenses to add one.</td></tr>
+					{% endif %}
+				</tbody></table>
+			</section>
+		</main>
+	</div>
+	<script src="{{ url_for('static', filename='currency.js') }}"></script>
+	<script>
+		(() => {
+			const chart = document.getElementById('spending-chart');
+			const chartContent = document.getElementById('chart-content');
+			const summary = document.getElementById('chart-summary');
+			const tooltip = document.getElementById('chart-tooltip');
+			const records = JSON.parse(document.getElementById('spending-data').textContent);
+			const dailyTotals = new Map(records.map(record => [record.date, Number(record.amount)]));
+			const monthControls = document.getElementById('chart-month-controls');
+			const monthLabel = document.getElementById('chart-period');
+			const previousMonthButton = document.getElementById('previous-spending-chart-month');
+			const nextMonthButton = document.getElementById('next-spending-chart-month');
+			const currentMonth = monthLabel.dataset.currentMonth;
+			const dateRangeForm = document.getElementById('date-range-form');
+			const rangeStart = document.getElementById('range-start');
+			const rangeEnd = document.getElementById('range-end');
+			const rangeError = document.getElementById('date-range-error');
+			const dateRangeButton = document.getElementById('show-date-range');
+			const monthViewButton = document.getElementById('chart-month-view');
+			const motionPreference = window.matchMedia
+				? window.matchMedia('(prefers-reduced-motion: reduce)')
+				: null;
+			const svgNamespace = 'http://www.w3.org/2000/svg';
+			const chartWidth = 760;
+			const chartHeight = 250;
+			const margins = { top: 16, right: 12, bottom: 38, left: 58 };
+			let selectedMonth = currentMonth;
+			let activeDateRange = null;
+			let pointerStart = null;
+
+			function dateKey(value) {
+				const year = value.getUTCFullYear();
+				const month = String(value.getUTCMonth() + 1).padStart(2, '0');
+				const day = String(value.getUTCDate()).padStart(2, '0');
+				return `${year}-${month}-${day}`;
+			}
+
+			function dateFromKey(value) {
+				const [year, month, day] = value.split('-').map(Number);
+				return new Date(Date.UTC(year, month - 1, day));
+			}
+
+			function monthDate(monthKey) {
+				const [year, month] = monthKey.split('-').map(Number);
+				return new Date(year, month - 1, 1);
+			}
+
+			function formatMonth(monthKey) {
+				return monthDate(monthKey).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+			}
+
+			function formatDate(value) {
+				return dateFromKey(value).toLocaleDateString(undefined, {
+					month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+				});
+			}
+
+			function makeSvgElement(name, attributes, text) {
+				const element = document.createElementNS(svgNamespace, name);
+				Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+				if (text) element.textContent = text;
+				return element;
+			}
+
+			function pointsForMonth(monthKey) {
+				const [year, month] = monthKey.split('-').map(Number);
+				const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+				const points = [];
+
+				for (let day = 1; day <= daysInMonth; day++) {
+					const key = `${monthKey}-${String(day).padStart(2, '0')}`;
+					const date = new Date(year, month - 1, day);
+					points.push({
+						label: day === 1 || day % 5 === 0 || day === daysInMonth ? String(day) : '',
+						detail: date.toLocaleDateString(undefined, {
+							weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+						}),
+						amount: dailyTotals.get(key) || 0
+					});
+				}
+				return points;
+			}
+
+			function pointsForDateRange(start, end) {
+				const firstDate = dateFromKey(start);
+				const lastDate = dateFromKey(end);
+				const dayCount = (lastDate.getTime() - firstDate.getTime()) / 86400000 + 1;
+				if (dayCount <= 93) {
+					const points = [];
+					for (let date = new Date(firstDate); date <= lastDate; date.setUTCDate(date.getUTCDate() + 1)) {
+						const key = dateKey(date);
+						points.push({
+							label: date.getUTCDate() === 1 || date.getUTCDate() % 7 === 0 || key === end
+								? String(date.getUTCDate())
+								: '',
+							detail: formatDate(key),
+							amount: dailyTotals.get(key) || 0
+						});
+					}
+					return points;
+				}
+
+				const totalsByMonth = new Map();
+				records.forEach(record => {
+					if (record.date < start || record.date > end) return;
+					const month = record.date.slice(0, 7);
+					totalsByMonth.set(month, (totalsByMonth.get(month) || 0) + Number(record.amount));
+				});
+				const points = [];
+				const [startYear, startMonth] = start.split('-').map(Number);
+				const [endYear, endMonth] = end.split('-').map(Number);
+				const monthCursor = new Date(Date.UTC(startYear, startMonth - 1, 1));
+				const finalMonth = `${endYear}-${String(endMonth).padStart(2, '0')}`;
+				while (dateKey(new Date(Date.UTC(
+					monthCursor.getUTCFullYear(), monthCursor.getUTCMonth(), 1
+				))).slice(0, 7) <= finalMonth) {
+					const key = `${monthCursor.getUTCFullYear()}-${String(monthCursor.getUTCMonth() + 1).padStart(2, '0')}`;
+					const labelDate = new Date(Date.UTC(monthCursor.getUTCFullYear(), monthCursor.getUTCMonth(), 1));
+					points.push({
+						label: labelDate.toLocaleDateString(undefined, { month: 'short', year: '2-digit', timeZone: 'UTC' }),
+						detail: labelDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+						amount: totalsByMonth.get(key) || 0
+					});
+					monthCursor.setUTCMonth(monthCursor.getUTCMonth() + 1);
+				}
+				return points;
+			}
+
+			function render(points, period, direction) {
+				const total = points.reduce((sum, point) => sum + point.amount, 0);
+				const currency = (amount, options) => window.spendlyCurrency.format(amount, options);
+				summary.textContent = `Total for ${period}: `;
+				const totalAmount = document.createElement('strong');
+				totalAmount.textContent = currency(total);
+				summary.appendChild(totalAmount);
+				chart.replaceChildren();
+
+				const plotWidth = chartWidth - margins.left - margins.right;
+				const plotHeight = chartHeight - margins.top - margins.bottom;
+				const maxAmount = Math.max(...points.map(point => point.amount), 1);
+				const step = plotWidth / points.length;
+
+				for (let line = 0; line <= 4; line++) {
+					const y = margins.top + (plotHeight * line / 4);
+					const amount = maxAmount * (4 - line) / 4;
+					chart.appendChild(makeSvgElement('line', {
+						x1: margins.left, y1: y, x2: chartWidth - margins.right, y2: y, class: 'chart-gridline'
+					}));
+					chart.appendChild(makeSvgElement('text', {
+						x: margins.left - 9, y: y + 3, class: 'chart-axis', 'text-anchor': 'end'
+					}, currency(amount, { minimumFractionDigits: 0, maximumFractionDigits: 0 })));
+				}
+
+				if (total === 0) {
+					chart.appendChild(makeSvgElement('text', {
+						x: chartWidth / 2, y: margins.top + plotHeight / 2, class: 'chart-empty'
+					}, 'No expenses recorded in this period'));
+				}
+
+				points.forEach((point, index) => {
+					const barHeight = point.amount === 0 ? 0 : Math.max(2, (point.amount / maxAmount) * plotHeight);
+					const x = margins.left + index * step + step * 0.18;
+					const bar = makeSvgElement('rect', {
+						x, y: margins.top + plotHeight - barHeight,
+						width: Math.max(1, step * 0.64), height: barHeight,
+						class: 'chart-bar', tabindex: '0', role: 'img',
+						'aria-label': `${point.detail}: ${currency(point.amount)}`
+					});
+					const showPoint = () => {
+						tooltip.textContent = `${point.detail}: ${currency(point.amount)}`;
+					};
+					const resetTooltip = () => {
+						tooltip.textContent = 'Hover over or focus a bar to see its amount.';
+					};
+					bar.addEventListener('pointerenter', showPoint);
+					bar.addEventListener('pointerleave', resetTooltip);
+					bar.addEventListener('focus', showPoint);
+					bar.addEventListener('blur', resetTooltip);
+					chart.appendChild(bar);
+					if (point.label) {
+						chart.appendChild(makeSvgElement('text', {
+							x: x + step * 0.32, y: chartHeight - 10, class: 'chart-axis', 'text-anchor': 'middle'
+						}, point.label));
+					}
+				});
+
+				chartContent.getAnimations().forEach(animation => animation.cancel());
+				if (direction && !(motionPreference && motionPreference.matches) && typeof chartContent.animate === 'function') {
+					chartContent.animate([
+						{ opacity: 0, transform: `translateX(${direction * 18}px)` },
+						{ opacity: 1, transform: 'translateX(0)' }
+					], {
+						duration: 420,
+						easing: 'cubic-bezier(.22, 1, .36, 1)'
+					});
+				}
+			}
+
+			function updateMonthControls() {
+				monthLabel.textContent = formatMonth(selectedMonth);
+				previousMonthButton.disabled = selectedMonth <= '0001-01';
+				nextMonthButton.disabled = selectedMonth >= currentMonth;
+			}
+
+			function renderMonth(direction) {
+				activeDateRange = null;
+				monthControls.hidden = false;
+				dateRangeButton.hidden = false;
+				dateRangeForm.hidden = true;
+				rangeError.hidden = true;
+				monthViewButton.hidden = true;
+				updateMonthControls();
+				render(pointsForMonth(selectedMonth), formatMonth(selectedMonth), direction);
+			}
+
+			function changeMonth(offset) {
+				const [year, month] = selectedMonth.split('-').map(Number);
+				const target = new Date(Date.UTC(year, month - 1 + offset, 1));
+				const targetMonth = `${target.getUTCFullYear()}-${String(target.getUTCMonth() + 1).padStart(2, '0')}`;
+				if (targetMonth < '0001-01' || targetMonth > currentMonth) return;
+				selectedMonth = targetMonth;
+				renderMonth(Math.sign(offset));
+			}
+
+			previousMonthButton.addEventListener('click', () => changeMonth(-1));
+			nextMonthButton.addEventListener('click', () => changeMonth(1));
+
+			dateRangeButton.addEventListener('click', () => {
+				const [year, month] = selectedMonth.split('-').map(Number);
+				const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+				activeDateRange = {
+					start: `${selectedMonth}-01`,
+					end: `${selectedMonth}-${String(lastDay).padStart(2, '0')}`
+				};
+				rangeStart.value = activeDateRange.start;
+				rangeEnd.value = activeDateRange.end;
+				monthControls.hidden = true;
+				dateRangeButton.hidden = true;
+				dateRangeForm.hidden = false;
+				rangeError.hidden = true;
+				monthViewButton.hidden = false;
+				const period = `${formatDate(activeDateRange.start)} – ${formatDate(activeDateRange.end)}`;
+				render(pointsForDateRange(activeDateRange.start, activeDateRange.end), period, 0);
+			});
+
+			dateRangeForm.addEventListener('submit', event => {
+				event.preventDefault();
+				rangeError.textContent = '';
+				if (rangeStart.value > rangeEnd.value) {
+					rangeError.textContent = 'The start date must be on or before the end date.';
+					rangeError.hidden = false;
+					rangeStart.focus();
+					return;
+				}
+				activeDateRange = { start: rangeStart.value, end: rangeEnd.value };
+				monthControls.hidden = true;
+				monthViewButton.hidden = false;
+				const period = `${formatDate(activeDateRange.start)} – ${formatDate(activeDateRange.end)}`;
+				render(pointsForDateRange(activeDateRange.start, activeDateRange.end), period, 0);
+			});
+
+			[rangeStart, rangeEnd].forEach(input => {
+				input.addEventListener('input', () => {
+					rangeError.textContent = '';
+					rangeError.hidden = true;
+				});
+			});
+
+			monthViewButton.addEventListener('click', () => renderMonth(0));
+
+			chartContent.addEventListener('pointerdown', event => {
+				if (!event.isPrimary || event.button !== 0) return;
+				pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+				chartContent.classList.add('is-dragging');
+				if (event.pointerType !== 'touch' && !event.target.closest('.chart-bar')) event.preventDefault();
+			});
+			window.addEventListener('pointerup', event => {
+				if (!pointerStart || pointerStart.id !== event.pointerId) return;
+				const deltaX = event.clientX - pointerStart.x;
+				const deltaY = event.clientY - pointerStart.y;
+				pointerStart = null;
+				chartContent.classList.remove('is-dragging');
+				if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+				if (activeDateRange) return;
+				changeMonth(deltaX < 0 ? 1 : -1);
+			});
+			window.addEventListener('pointercancel', () => {
+				pointerStart = null;
+				chartContent.classList.remove('is-dragging');
+			});
+
+			window.addEventListener('spendly:currencychange', () => {
+				if (activeDateRange) {
+					const period = `${formatDate(activeDateRange.start)} – ${formatDate(activeDateRange.end)}`;
+					render(pointsForDateRange(activeDateRange.start, activeDateRange.end), period, 0);
+				} else {
+					renderMonth(0);
+				}
+			});
+			renderMonth(0);
+		})();
+	</script>
+	<script>
+		(() => {
+			const monthlyRecords = JSON.parse(document.getElementById('monthly-summary-data').textContent);
+			const monthlySavingsRecords = JSON.parse(document.getElementById('monthly-savings-data').textContent);
+			const motionPreference = window.matchMedia
+				? window.matchMedia('(prefers-reduced-motion: reduce)')
+				: null;
+
+			function createMonthNavigator(card, formatValue, records = monthlyRecords) {
+				const summary = card.querySelector('.monthly-card-copy');
+				const title = card.querySelector('.monthly-card-title');
+				const value = card.querySelector('.monthly-card-value');
+				const label = card.querySelector('.monthly-card-label');
+				const previousButton = card.querySelector('.month-nav-previous');
+				const nextButton = card.querySelector('.month-nav-next');
+				const metric = card.dataset.metric;
+				const monthlyTotals = new Map(records.map(record => [
+					record.month,
+					record[metric] === null ? null : Number(record[metric])
+				]));
+				const monthKeys = [...monthlyTotals.keys()].sort();
+				const currentMonthKey = card.dataset.currentMonth;
+				let displayedMonthKey = currentMonthKey;
+				let pointerStart = null;
+
+				function adjacentMonth(direction) {
+					const candidates = monthKeys.filter(monthKey => (
+						direction < 0 ? monthKey < displayedMonthKey : monthKey > displayedMonthKey
+					));
+					if (!candidates.length) return null;
+					return direction < 0 ? candidates[candidates.length - 1] : candidates[0];
+				}
+
+				function updateMonthButtons() {
+					previousButton.disabled = adjacentMonth(-1) === null;
+					nextButton.disabled = adjacentMonth(1) === null;
+				}
+
+				function showMonth(monthKey, direction, animate) {
+					const monthTotal = monthlyTotals.has(monthKey)
+						? monthlyTotals.get(monthKey)
+						: monthKey === currentMonthKey ? 0 : null;
+					if (monthTotal === null && metric !== 'saved') return;
+
+					displayedMonthKey = monthKey;
+					const [year, month] = monthKey.split('-').map(Number);
+					const monthLabel = new Date(year, month - 1, 1, 12).toLocaleDateString(undefined, {
+						month: 'long',
+						year: 'numeric'
+					});
+					title.textContent = monthKey === currentMonthKey
+						? card.dataset.currentTitle
+						: card.dataset.monthTitle;
+					if (monthTotal === null) {
+						value.textContent = card.dataset.emptyValue || 'No data available';
+						value.removeAttribute('data-currency-amount');
+						value.classList.add('is-unavailable');
+					} else {
+						value.textContent = formatValue(monthTotal);
+						if (metric === 'amount' || metric === 'saved') {
+							value.dataset.currencyAmount = String(monthTotal);
+						}
+						value.classList.remove('is-unavailable');
+					}
+					value.classList.toggle('is-negative', metric === 'saved' && monthTotal !== null && monthTotal < 0);
+					label.textContent = card.dataset.labelPrefix
+						? `${card.dataset.labelPrefix} · ${monthLabel}`
+						: `For ${monthLabel}`;
+					updateMonthButtons();
+
+					summary.getAnimations().forEach(animation => animation.cancel());
+					if (animate && !(motionPreference && motionPreference.matches) && typeof summary.animate === 'function') {
+						summary.animate([
+							{ opacity: 0, transform: `translateX(${direction * 18}px)` },
+							{ opacity: 1, transform: 'translateX(0)' }
+						], {
+							duration: 420,
+							easing: 'cubic-bezier(.22, 1, .36, 1)'
+						});
+					}
+				}
+
+				function changeMonth(direction) {
+					const monthKey = adjacentMonth(direction);
+					if (monthKey) showMonth(monthKey, direction, true);
+				}
+
+				previousButton.addEventListener('click', () => changeMonth(-1));
+				nextButton.addEventListener('click', () => changeMonth(1));
+				window.addEventListener('spendly:currencychange', () => {
+					showMonth(displayedMonthKey, 0, false);
+				});
+
+				card.addEventListener('pointerdown', event => {
+					if (!event.isPrimary || event.button !== 0 || event.target.closest('button, a')) return;
+					pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+					card.classList.add('is-dragging');
+					if (event.pointerType !== 'touch') event.preventDefault();
+				});
+				window.addEventListener('pointerup', event => {
+					if (!pointerStart || pointerStart.id !== event.pointerId) return;
+					const deltaX = event.clientX - pointerStart.x;
+					const deltaY = event.clientY - pointerStart.y;
+					pointerStart = null;
+					card.classList.remove('is-dragging');
+					if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+					changeMonth(deltaX < 0 ? 1 : -1);
+				});
+				window.addEventListener('pointercancel', () => {
+					pointerStart = null;
+					card.classList.remove('is-dragging');
+				});
+
+				showMonth(currentMonthKey, 0, false);
+			}
+
+			createMonthNavigator(
+				document.getElementById('monthly-transactions-card'),
+				count => count.toLocaleString()
+			);
+			createMonthNavigator(
+				document.getElementById('monthly-expenses-card'),
+				amount => window.spendlyCurrency.format(amount)
+			);
+			createMonthNavigator(
+				document.getElementById('monthly-savings-card'),
+				amount => window.spendlyCurrency.format(amount),
+				monthlySavingsRecords
+			);
+		})();
+	</script>
+</body>
+</html>

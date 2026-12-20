@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expenses</title>
+    <style>
+        :root{--ink:#1f2c24;--muted:#87928a;--green:#c9f36a;--dark:#20342a;--line:#edf0eb;--bg:#f6f7f3}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}
+        .layout{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:230px 1fr}
+        aside{background:white;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column}
+        .brand{font-size:21px;font-weight:800;letter-spacing:-1px;padding:0 12px 42px}.brand span{display:inline-grid;place-items:center;background:var(--green);width:29px;height:29px;border-radius:9px;margin-right:8px}
+        .caption{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a0aaa3;padding:0 12px 12px}
+        .nav{display:grid;gap:5px}.nav a{text-decoration:none;color:#78847c;font-weight:600;padding:12px;border-radius:10px}.nav a:hover,.nav a.current{color:var(--ink);background:#f2f5ee}.nav a span{display:inline-block;width:25px;font-size:16px}
+        .bottom{margin-top:auto}.promo{background:#f3f6ee;border-radius:15px;padding:17px;margin:0 3px 22px}.promo .spark{display:grid;place-items:center;width:31px;height:31px;background:var(--green);border-radius:9px;margin-bottom:12px}.promo strong{font-size:13px}.promo p{font-size:11px;line-height:1.6;color:var(--muted)}.promo button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--dark);color:white;font-weight:700}
+        .user{border-top:1px solid var(--line);padding:18px 5px 0;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#eed4c1;color:#754d38;font-weight:700}.user small{display:block;color:var(--muted);margin-top:4px}.dots{margin-left:auto;color:var(--muted)}
+        main{padding:33px 44px;min-width:0}
+        .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;color:#8a958d;font-size:12px}.topbar b{color:#39473e}.top-actions{display:flex;gap:9px}.date,.iconbtn{background:white;border:1px solid #e8ede7;border-radius:10px;padding:10px 12px;color:#58645c;font-size:12px}.iconbtn{width:38px;height:38px}
+        .pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.eyebrow{font-size:11px;color:#8c978f;margin:0 0 8px}.pagehead h1{font-size:29px;letter-spacing:-1.3px;margin:0}.actions{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:700;font-size:12px;text-decoration:none;display:inline-flex;align-items:center}.light{background:white;border:1px solid #e8ede7;color:#455249}
+        .dashboard{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.5fr);grid-template-areas:"expenses calendar";gap:15px;align-items:start}
+        .expense-section,.calendar-section{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.expense-section{grid-area:expenses;min-height:230px}.calendar-section{grid-area:calendar}
+        .expense-section h2,.calendar-header h2{margin:0 0 14px;color:var(--ink);font-size:15px;line-height:1.4}.calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.calendar-header h2{margin:0}
+        .month-button{width:36px;height:36px;border:1px solid #e8ede7;border-radius:10px;background:#f2f5ee;color:#455249;font-size:1.3rem;cursor:pointer}.month-button:hover,.month-button:focus-visible{background:#eef6df}
+        .weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays{margin-bottom:6px;text-align:center;color:#929c95;font-size:.72rem;font-weight:700}.calendar-day,.empty-day{min-height:44px;border-radius:9px}.calendar-day{border:1px solid #edf0eb;background:#f8faf6;color:#69756d;font-size:.88rem;cursor:pointer;transition:.15s ease}.calendar-day.has-expenses{border-color:#d6ed9e;background:#f3f8df;color:#39473e;font-weight:700}.calendar-day:hover{border-color:#a4cf56;transform:translateY(-1px)}.calendar-day.selected{outline:3px solid #b4d85e;outline-offset:1px}.calendar-day.today{box-shadow:inset 0 0 0 2px #779b3a}.calendar-day:focus-visible,.month-button:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}
+        .legend{display:flex;gap:14px;margin:12px 0 0;color:#929c95;font-size:.78rem}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:14px;height:14px;border-radius:4px;background:#f3f8df;border:1px solid #d6ed9e}.legend .no-expenses{background:#f8faf6;border-color:#edf0eb}
+        .expense-table{width:100%;border-collapse:collapse;table-layout:fixed}.expense-table th,.expense-table td{padding:10px 8px;border-bottom:1px solid #f3f5f2;text-align:left;overflow-wrap:anywhere;font-size:12px}.expense-table th{color:#929c95;font-size:9px;text-transform:uppercase}.expense-table th:nth-child(2),.expense-table td:nth-child(2){width:25%;text-align:right}.expense-table th:last-child,.expense-table td:last-child{width:25%;text-align:right}.expense-table:not(.editing) thead th:last-child,.expense-table:not(.editing) tbody td:last-child{display:none}.expense-table:not(.editing) th:nth-child(2),.expense-table:not(.editing) td:nth-child(2){width:30%}.expense-table tfoot td{border-bottom:0;color:#39473e;font-weight:700}.expense-table input{width:100%;min-width:0;padding:9px 8px;border:1px solid #dfe7df;border-radius:8px;font:inherit;color:var(--ink)}.expense-actions,.expense-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px}.expense-actions{margin-top:16px}.expense-actions button,.expense-row-actions button{padding:9px 11px;border:0;border-radius:8px;background:var(--dark);color:white;font-size:11px;font-weight:700;cursor:pointer}.expense-actions #add-expense-button{background:var(--green);color:var(--ink)}.expense-row-actions .icon-edit{background:#f2f5ee;color:#455249;font-size:16px}.expense-row-actions .icon-remove{background:#fff0f0;color:#b42318;font-size:17px}.expense-message{min-height:17px;margin:12px 0 0;color:#4d7a31;font-size:12px}.expense-message.error{color:#b42318}.empty-message{color:#929c95}.expense-data{display:none}
+        @media(max-width:1000px){main{padding:27px 24px}.layout{grid-template-columns:205px 1fr}.dashboard{grid-template-columns:1fr;grid-template-areas:"calendar" "expenses"}}@media(max-width:680px){.layout{display:block}aside{display:none}main{padding:19px 14px}.topbar{margin-bottom:25px}.pagehead{align-items:flex-start;gap:14px;flex-direction:column}.pagehead h1{font-size:25px}.actions{width:100%}.actions .btn{flex:1;justify-content:center;padding:11px 8px}.expense-section,.calendar-section{padding:16px}.weekdays,.calendar-grid{gap:4px}.calendar-day,.empty-day{min-height:42px}.legend{flex-wrap:wrap}.date{padding:9px;font-size:11px}.expense-actions{flex-wrap:wrap}.expense-actions button{flex:1}.expense-table th,.expense-table td{padding:8px 4px;font-size:10px}.expense-row-actions{gap:4px}.expense-row-actions button{padding:7px 5px}}
+        .expense-actions button:focus-visible,.expense-row-actions button:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}
+        @view-transition{navigation:auto}
+        ::view-transition-old(root){animation:page-exit 260ms cubic-bezier(.4,0,.2,1) both}
+        ::view-transition-new(root){animation:page-enter 420ms cubic-bezier(.22,.75,.2,1) both}
+        @keyframes page-exit{to{opacity:0;transform:translateY(-6px) scale(.995)}}
+        @keyframes page-enter{from{opacity:0;transform:translateY(10px) scale(.99)}}
+        @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='currency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside>
+            <div class="brand"><span>↗</span>spendly</div>
+            <div class="caption">Workspace</div>
+            <nav class="nav">
+                <a href="/"><span>▦</span>Overview</a>
+                <a class="current" href="/show_expenses"><span>⇄</span>Transactions</a>
+                <a href="/budget"><span>◉</span>Budgets</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="topbar"><div>Workspace &nbsp;/&nbsp; <b>Expenses</b></div><div class="top-actions"><span class="date" id="header-month"></span><label class="currency-picker" title="Changes display only; amounts are not converted"><span class="currency-picker-label">Currency</span><select id="currency-selector" aria-label="Display currency; amounts are not converted"><option value="USD">USD</option><option value="LKR">LKR</option></select></label></div></header>
+            <section class="pagehead">
+                <div><p class="eyebrow">EXPENSE HISTORY</p><h1>Manage expenses</h1></div>
+                <div class="actions"><a class="btn light" href="/">← &nbsp; Overview</a></div>
+            </section>
+            <div class="dashboard">
+                <section class="expense-section" aria-live="polite">
+                    <h2 id="selected-date-title">Select a date to manage expenses</h2>
+                    <p class="empty-message" id="selected-date-help">Add an expense for this date below, or edit an existing entry.</p>
+                    <table class="expense-table" id="selected-expenses-table" hidden>
+                        <thead><tr><th scope="col">Description</th><th scope="col">Amount</th><th id="expense-action-heading" scope="col" hidden>Action</th></tr></thead>
+                        <tbody id="selected-expenses"></tbody>
+                        <tfoot><tr><td colspan="2">Total</td><td id="expense-total"></td></tr></tfoot>
+                    </table>
+                    <p class="empty-message" id="no-selected-expenses" hidden>No expenses were added on this date.</p>
+                    <div class="expense-actions" id="expense-actions" hidden>
+                        <button type="button" id="edit-expenses-button">Edit</button>
+                        <button type="button" id="add-expense-button">＋ Add Expense</button>
+                        <button type="button" id="save-expenses-button" hidden>Save</button>
+                    </div>
+                    <p class="expense-message" id="expense-message" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="calendar-section" aria-label="Expense calendar">
+                    <div class="calendar-header">
+                        <button class="month-button" id="previous-month" type="button" aria-label="Previous month">&#8249;</button>
+                        <h2 id="month-title" aria-live="polite"></h2>
+                        <button class="month-button" id="next-month" type="button" aria-label="Next month">&#8250;</button>
+                    </div>
+                    <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                    <div class="legend" aria-label="Calendar legend"><span><i></i> Expenses added</span><span><i class="no-expenses"></i> No expenses</span></div>
+                </section>
+            </div>
+
+            <div class="expense-data" id="expense-data">
+            {% if expenses %}
+            {% for expense in expenses %}
+                <div class="expense-record" data-id="{{ expense.id }}" data-date="{{ expense.date }}" data-description="{{ expense.description or 'Unnamed expense' }}" data-amount="{{ expense.amount }}"></div>
+            {% endfor %}
+            {% endif %}
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='currency.js') }}"></script>
+    <script>
+        (() => {
+            const grid = document.getElementById('calendar-grid');
+            const title = document.getElementById('month-title');
+            const headerMonth = document.getElementById('header-month');
+            const list = document.getElementById('selected-expenses');
+            const table = document.getElementById('selected-expenses-table');
+            const actionHeading = document.getElementById('expense-action-heading');
+            const total = document.getElementById('expense-total');
+            const selectedTitle = document.getElementById('selected-date-title');
+            const emptyMessage = document.getElementById('no-selected-expenses');
+            const actions = document.getElementById('expense-actions');
+            const editButton = document.getElementById('edit-expenses-button');
+            const addButton = document.getElementById('add-expense-button');
+            const saveButton = document.getElementById('save-expenses-button');
+            const message = document.getElementById('expense-message');
+            const selectedDateHelp = document.getElementById('selected-date-help');
+            const expensesByDate = new Map();
+            const today = new Date();
+            const motionPreference = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+            let selectedDate = '';
+            let editMode = false;
+            let isSaving = false;
+            let nextDraftId = 0;
+            let workingExpenses = [];
+            let displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+            function dateKey(value) {
+                const current = value instanceof Date ? value : new Date(`${value}T12:00:00`);
+                if (Number.isNaN(current.getTime())) return '';
+                return `${current.getFullYear()}-${String(current.getMonth() + 1).padStart(2, '0')}-${String(current.getDate()).padStart(2, '0')}`;
+            }
+
+            function isValidDateKey(key) {
+                return /^\d{4}-\d{2}-\d{2}$/.test(key) && dateKey(key) === key;
+            }
+
+            document.querySelectorAll('.expense-record').forEach(element => {
+                const record = {
+                    id: Number(element.dataset.id),
+                    date: element.dataset.date,
+                    description: element.dataset.description,
+                    amount: Number(element.dataset.amount),
+                    clientId: `expense-${element.dataset.id}`,
+                    isEditing: false
+                };
+                if (!isValidDateKey(record.date)) return;
+                if (!expensesByDate.has(record.date)) expensesByDate.set(record.date, []);
+                expensesByDate.get(record.date).push(record);
+            });
+
+            function setMessage(text, isError) {
+                message.textContent = text;
+                message.classList.toggle('error', isError);
+            }
+
+            function createButton(text, className, label, handler) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = text;
+                button.setAttribute('aria-label', label);
+                button.title = label;
+                if (className) button.className = className;
+                button.addEventListener('click', handler);
+                return button;
+            }
+
+            function createInput(type, value, label, maxLength, onInput) {
+                const input = document.createElement('input');
+                input.type = type;
+                input.value = value;
+                input.required = true;
+                input.setAttribute('aria-label', label);
+                if (maxLength) input.maxLength = maxLength;
+                input.addEventListener('input', () => onInput(input.value));
+                return input;
+            }
+
+            function playTransition(element, keyframes, duration) {
+                if (!element.animate || (motionPreference && motionPreference.matches)) return;
+                element.animate(keyframes, {
+                    duration,
+                    easing: 'cubic-bezier(.22,.75,.2,1)'
+                });
+            }
+
+            function updateActions() {
+                actions.hidden = !selectedDate;
+                editButton.hidden = editMode || workingExpenses.length === 0;
+                addButton.hidden = !selectedDate || (workingExpenses.length > 0 && !editMode);
+                saveButton.hidden = !editMode;
+                saveButton.disabled = isSaving;
+            }
+
+            function renderExpenseRow(record) {
+                const row = document.createElement('tr');
+                const description = document.createElement('td');
+                const amount = document.createElement('td');
+                const actionsCell = document.createElement('td');
+                const actionGroup = document.createElement('div');
+                const isEditing = editMode && record.isEditing;
+                row.dataset.clientId = record.clientId;
+
+                if (isEditing) {
+                    description.appendChild(createInput('text', record.description, 'Expense description', 150, value => {
+                        record.description = value;
+                    }));
+                    const amountInput = createInput('number', record.amount, 'Expense amount', null, value => {
+                        record.amount = value;
+                    });
+                    amountInput.min = '0.01';
+                    amountInput.step = '0.01';
+                    amount.appendChild(amountInput);
+                } else {
+                    description.textContent = record.description;
+                    const numericAmount = Number(record.amount) || 0;
+                    amount.textContent = window.spendlyCurrency.format(numericAmount);
+                    amount.dataset.currencyAmount = String(numericAmount);
+                }
+
+                actionGroup.className = 'expense-row-actions';
+                if (editMode) {
+                    actionGroup.append(
+                        createButton('✎', 'icon-edit', `Edit ${record.description || 'expense'}`, () => {
+                            record.isEditing = !record.isEditing;
+                            renderExpenses(true);
+                            const input = list.querySelector(`[data-client-id="${record.clientId}"] input`);
+                            if (input) input.focus();
+                        }),
+                        createButton('×', 'icon-remove', `Remove ${record.description || 'expense'}`, () => {
+                            workingExpenses = workingExpenses.filter(item => item.clientId !== record.clientId);
+                            setMessage('Expense removed. Save to apply this change.', false);
+                            renderExpenses(true);
+                            (list.querySelector('.icon-remove') || saveButton).focus();
+                        })
+                    );
+                }
+                actionsCell.appendChild(actionGroup);
+                actionsCell.hidden = !editMode;
+                row.append(description, amount, actionsCell);
+                list.appendChild(row);
+            }
+
+            function renderExpenses(animate) {
+                list.replaceChildren();
+                workingExpenses.forEach(renderExpenseRow);
+                const grandTotal = workingExpenses.reduce((sum, record) => sum + (Number(record.amount) || 0), 0);
+                total.textContent = window.spendlyCurrency.format(grandTotal);
+                total.dataset.currencyAmount = String(grandTotal);
+                table.hidden = workingExpenses.length === 0;
+                table.classList.toggle('editing', editMode);
+                actionHeading.hidden = !editMode;
+                emptyMessage.hidden = workingExpenses.length > 0;
+                selectedDateHelp.textContent = editMode
+                    ? 'Use the pencil to edit or × to remove an expense. Add more if needed, then select Save.'
+                    : workingExpenses.length
+                        ? `${workingExpenses.length} saved expense${workingExpenses.length === 1 ? '' : 's'}. Select Edit to change, remove, or add entries.`
+                        : 'No expenses for this date yet. Select Add Expense to add one.';
+                updateActions();
+                if (animate) {
+                    playTransition(list, [
+                        { opacity: 0, transform: 'translateY(7px) scale(.99)' },
+                        { opacity: 1, transform: 'translateY(0) scale(1)' }
+                    ], 260);
+                    playTransition(actions, [
+                        { opacity: 0, transform: 'translateY(5px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ], 240);
+                }
+            }
+
+            function renderCalendar(animate) {
+                const year = displayedMonth.getFullYear();
+                const month = displayedMonth.getMonth();
+                const monthLabel = displayedMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+                title.textContent = monthLabel;
+                headerMonth.textContent = `▦ ${monthLabel}`;
+                grid.replaceChildren();
+                const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const todayKey = dateKey(today);
+
+                for (let i = 0; i < firstWeekday; i++) {
+                    const spacer = document.createElement('span');
+                    spacer.className = 'empty-day';
+                    spacer.setAttribute('aria-hidden', 'true');
+                    grid.appendChild(spacer);
+                }
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'calendar-day';
+                    button.textContent = day;
+                    button.setAttribute('aria-label', `${new Date(year, month, day).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}${expensesByDate.has(key) ? ', expenses added' : ', no expenses'}`);
+                    button.setAttribute('aria-pressed', String(key === selectedDate));
+                    if (expensesByDate.has(key)) button.classList.add('has-expenses');
+                    if (key === selectedDate) button.classList.add('selected');
+                    if (key === todayKey) button.classList.add('today');
+                    button.addEventListener('click', () => showExpenses(key, true));
+                    grid.appendChild(button);
+                }
+                if (animate) {
+                    playTransition(grid, [
+                        { opacity: .65, transform: 'translateY(5px)' },
+                        { opacity: 1, transform: 'translateY(0)' }
+                    ], 280);
+                }
+            }
+
+            function showExpenses(key, focusAction) {
+                if (!isValidDateKey(key)) return;
+                if (editMode) {
+                    setMessage('Save your changes before selecting another date.', true);
+                    return;
+                }
+                selectedDate = key;
+                const selected = new Date(`${key}T12:00:00`);
+                selectedTitle.textContent = selected.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+                history.replaceState(null, '', `${window.location.pathname}?date=${encodeURIComponent(key)}`);
+                displayedMonth = new Date(selected.getFullYear(), selected.getMonth(), 1);
+                editMode = false;
+                workingExpenses = (expensesByDate.get(key) || []).map(record => ({ ...record, isEditing: false }));
+                setMessage('', false);
+                renderExpenses(true);
+                renderCalendar(true);
+                if (focusAction) (workingExpenses.length ? editButton : addButton).focus();
+            }
+
+            function startEditing(addExpense) {
+                if (!editMode) {
+                    editMode = true;
+                    workingExpenses = (expensesByDate.get(selectedDate) || []).map(record => ({ ...record, isEditing: false }));
+                }
+                if (addExpense) {
+                    nextDraftId += 1;
+                    workingExpenses.push({
+                        id: null,
+                        clientId: `draft-${nextDraftId}`,
+                        description: '',
+                        amount: '',
+                        date: selectedDate,
+                        isEditing: true
+                    });
+                }
+                renderExpenses(true);
+                if (addExpense) {
+                    const input = list.querySelector(`[data-client-id="draft-${nextDraftId}"] input`);
+                    if (input) input.focus();
+                } else {
+                    (list.querySelector('.icon-edit') || addButton).focus();
+                }
+            }
+
+            async function saveExpenses() {
+                const invalidExpense = workingExpenses.find(expense => (
+                    !expense.description.trim()
+                    || !Number.isFinite(Number(expense.amount))
+                    || Number(expense.amount) <= 0
+                ));
+                if (invalidExpense) {
+                    invalidExpense.isEditing = true;
+                    renderExpenses(true);
+                    setMessage('Enter a description and a positive amount for each expense.', true);
+                    const input = list.querySelector(`[data-client-id="${invalidExpense.clientId}"] input`);
+                    if (input) input.focus();
+                    return;
+                }
+
+                isSaving = true;
+                updateActions();
+                setMessage('Saving changes...', false);
+                try {
+                    const response = await fetch(`/expenses/date/${encodeURIComponent(selectedDate)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            expenses: workingExpenses.map(expense => ({
+                                id: expense.id,
+                                description: expense.description.trim(),
+                                amount: expense.amount,
+                                date: selectedDate
+                            }))
+                        })
+                    });
+                    const result = await response.json();
+                    if (!response.ok) throw new Error(result.error || 'Unable to save expenses.');
+
+                    expensesByDate.delete(selectedDate);
+                    result.expenses.forEach(expense => {
+                        const record = {
+                            ...expense,
+                            amount: Number(expense.amount),
+                            clientId: `expense-${expense.id}`,
+                            isEditing: false
+                        };
+                        if (!expensesByDate.has(record.date)) expensesByDate.set(record.date, []);
+                        expensesByDate.get(record.date).push(record);
+                    });
+                    editMode = false;
+                    workingExpenses = (expensesByDate.get(selectedDate) || []).map(record => ({ ...record, isEditing: false }));
+                    renderExpenses(true);
+                    renderCalendar(true);
+                    setMessage('Changes saved.', false);
+                    (workingExpenses.length ? editButton : addButton).focus();
+                } catch (error) {
+                    setMessage(error.message || 'Unable to connect to the server. Please try again.', true);
+                } finally {
+                    isSaving = false;
+                    updateActions();
+                }
+            }
+
+            document.getElementById('previous-month').addEventListener('click', () => {
+                displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+                renderCalendar(true);
+            });
+            document.getElementById('next-month').addEventListener('click', () => {
+                displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+                renderCalendar(true);
+            });
+            editButton.addEventListener('click', () => startEditing(false));
+            addButton.addEventListener('click', () => startEditing(true));
+            saveButton.addEventListener('click', saveExpenses);
+
+            const requestedDate = new URLSearchParams(window.location.search).get('date');
+            const initialDate = requestedDate && isValidDateKey(requestedDate) ? requestedDate : dateKey(today);
+            showExpenses(initialDate);
+        })();
+    </script>
+</body>
+</html>

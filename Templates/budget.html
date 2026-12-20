@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monthly Budget</title>
+    <style>
+        :root{--ink:#1f2c24;--muted:#87928a;--green:#c9f36a;--dark:#20342a;--line:#edf0eb;--bg:#f6f7f3}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}
+        .layout{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:230px 1fr}
+        aside{background:white;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column}
+        .brand{font-size:21px;font-weight:800;letter-spacing:-1px;padding:0 12px 42px}.brand span{display:inline-grid;place-items:center;background:var(--green);width:29px;height:29px;border-radius:9px;margin-right:8px}
+        .caption{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#a0aaa3;padding:0 12px 12px}
+        .nav{display:grid;gap:5px}.nav a{text-decoration:none;color:#78847c;font-weight:600;padding:12px;border-radius:10px}.nav a:hover,.nav a.current{color:var(--ink);background:#f2f5ee}.nav a span{display:inline-block;width:25px;font-size:16px}
+        .bottom{margin-top:auto}.promo{background:#f3f6ee;border-radius:15px;padding:17px;margin:0 3px 22px}.promo .spark{display:grid;place-items:center;width:31px;height:31px;background:var(--green);border-radius:9px;margin-bottom:12px}.promo strong{font-size:13px}.promo p{font-size:11px;line-height:1.6;color:var(--muted)}.promo button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--dark);color:white;font-weight:700}
+        .user{border-top:1px solid var(--line);padding:18px 5px 0;display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#eed4c1;color:#754d38;font-weight:700}.user small{display:block;color:var(--muted);margin-top:4px}.dots{margin-left:auto;color:var(--muted)}
+        main{padding:33px 44px;min-width:0}
+        .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;color:#8a958d;font-size:12px}.topbar b{color:#39473e}
+        .pagehead{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}.eyebrow{font-size:11px;color:#8c978f;margin:0 0 8px}.pagehead h1{font-size:29px;letter-spacing:-1.3px;margin:0}
+        .budget-workspace{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);gap:16px;align-items:start;max-width:1080px}.budget-card,.budget-calendar{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.budget-card h2{margin:0 0 7px;font-size:15px;line-height:1.4}.intro{margin:0 0 22px;color:var(--muted);font-size:12px;line-height:1.6}.budget-select-prompt .intro{margin:0}
+        .budget-form{display:grid;gap:17px}.budget-form [hidden]{display:none}.field{display:grid;gap:8px}.field label{font-size:12px;font-weight:700;color:#455249}.field input{width:100%;min-height:44px;padding:11px 12px;border:1px solid #dfe7df;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.field input:focus-visible{outline:3px solid #d6ed9e;border-color:#a4cf56}.budget-amount-display{margin:0;padding:11px 12px;border:1px solid #dfe7df;border-radius:9px;background:#f8faf6;color:var(--ink)}
+        .budget-add-form{display:grid;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.budget-add-form h3{margin:0;font-size:14px}.budget-add-form .intro{margin:0}
+        .form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:3px}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--dark);color:white;font-size:12px;font-weight:700;cursor:pointer}.btn.secondary{background:white;border:1px solid #e8ede7;color:#455249}.btn:hover{filter:brightness(.96)}.btn:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}
+        .form-message{margin:0 0 17px;padding:11px 12px;border-radius:9px;background:#f3f8df;color:#455d2a;font-size:12px}.form-message.error{background:#fff0f0;color:#b42318}
+        .budget-history{max-width:1080px;margin-top:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px 24px}.budget-history h2,.budget-calendar h2{margin:0;font-size:15px}.budget-list{list-style:none;padding:0;margin:13px 0 0}.budget-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #f3f5f2;font-size:12px}.budget-list li:first-child{border-top:0}.budget-list strong{margin-left:auto;color:#39473e}.budget-edit-link{color:#779b3a;font-weight:700;text-decoration:none}.budget-edit-link:hover{text-decoration:underline}.empty-history{margin:13px 0 0;color:var(--muted);font-size:12px}
+        .calendar-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.calendar-navigation{display:flex;align-items:center;gap:10px}.calendar-navigation a{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#455249;background:#f8faf6;text-decoration:none;font-size:20px;transition:background .2s ease,transform .25s cubic-bezier(.2,.8,.2,1)}.calendar-navigation a:hover{background:#eef6df;transform:scale(1.08)}.calendar-navigation a:focus-visible,.calendar-month:focus-visible{outline:3px solid #a4cf56;outline-offset:2px}.calendar-navigation span{color:#39473e;font-size:14px;font-weight:700}.month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.calendar-month{min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:12px;border:1px solid #e7ebe6;border-radius:12px;background:#f1f3f0;color:#58645c;text-decoration:none;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease;animation:month-bloom 560ms cubic-bezier(.22,1,.36,1) both}.calendar-month:nth-child(2){animation-delay:25ms}.calendar-month:nth-child(3){animation-delay:50ms}.calendar-month:nth-child(4){animation-delay:75ms}.calendar-month:nth-child(5){animation-delay:100ms}.calendar-month:nth-child(6){animation-delay:125ms}.calendar-month:nth-child(7){animation-delay:150ms}.calendar-month:nth-child(8){animation-delay:175ms}.calendar-month:nth-child(9){animation-delay:200ms}.calendar-month:nth-child(10){animation-delay:225ms}.calendar-month:nth-child(11){animation-delay:250ms}.calendar-month:nth-child(12){animation-delay:275ms}.calendar-month:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 18px #20342a12}.calendar-month.has-budget{border-color:#d6ed9e;background:#f3f8df;color:#39473e}.calendar-month.is-selected{outline:2px solid #a4cf56;outline-offset:1px}.calendar-month-name{font-size:13px;font-weight:700}.calendar-status{color:#87928a;font-size:10px}.has-budget .calendar-status{color:#66843d}.calendar-amount{font-size:12px;font-weight:700}.budget-calendar-note{margin:13px 0 0;color:var(--muted);font-size:11px}
+        @media(max-width:1000px){main{padding:27px 24px}.layout{grid-template-columns:205px 1fr}}
+        @media(max-width:900px){.budget-workspace{grid-template-columns:1fr}}
+        @media(max-width:680px){.layout{display:block}aside{display:none}main{padding:19px 14px}.topbar{margin-bottom:25px}.pagehead h1{font-size:25px}.budget-card,.budget-history,.budget-calendar{padding:18px}.form-actions .btn{flex:1}.budget-list li{gap:8px}.month-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.calendar-month{min-height:76px;padding:9px}.calendar-heading{gap:8px}.calendar-navigation{gap:7px}}
+        @keyframes month-bloom{0%{opacity:0;transform:translateY(9px) scale(.96)}75%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+        @view-transition{navigation:auto}
+        ::view-transition-old(root){animation:page-exit 260ms cubic-bezier(.4,0,.2,1) both}
+        ::view-transition-new(root){animation:page-enter 420ms cubic-bezier(.22,.75,.2,1) both}
+        @keyframes page-exit{to{opacity:0;transform:translateY(-6px) scale(.995)}}
+        @keyframes page-enter{from{opacity:0;transform:translateY(10px) scale(.99)}}
+        @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.calendar-month{animation:none;transition:none}.calendar-navigation a{transition:none}}
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='currency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside>
+            <div class="brand"><span>↗</span>spendly</div>
+            <div class="caption">Workspace</div>
+            <nav class="nav">
+                <a href="/"><span>▦</span>Overview</a>
+                <a href="/show_expenses"><span>⇄</span>Transactions</a>
+                <a class="current" href="/budget" aria-current="page"><span>◉</span>Budgets</a>
+            </nav>
+        </aside>
+        <main>
+            <header class="topbar">
+                <div>Workspace &nbsp;/&nbsp; <b>Budgets</b></div>
+                <div class="top-actions">
+                    <label class="currency-picker" title="Changes display only; amounts are not converted">
+                        <span class="currency-picker-label">Currency</span>
+                        <select id="currency-selector" aria-label="Display currency; amounts are not converted">
+                            <option value="USD">USD</option>
+                            <option value="LKR">LKR</option>
+                        </select>
+                    </label>
+                </div>
+            </header>
+            <section class="pagehead">
+                <div><p class="eyebrow">MONTHLY PLANNING</p><h1>Monthly Budget</h1></div>
+            </section>
+            <div class="budget-workspace">
+                {% if show_budget_form %}
+                <section class="budget-card" aria-labelledby="budget-form-title">
+                    <h2 id="budget-form-title">Set your spending limit</h2>
+                    <p class="intro">Set the spending limit for the month selected in the calendar.</p>
+                    {% if message %}
+                    <p class="form-message{% if message_is_error %} error{% endif %}" role="status">{{ message }}</p>
+                    {% endif %}
+                    <form class="budget-form" method="post">
+                        <input type="hidden" name="month" value="{{ selected_month }}">
+                        <input type="hidden" name="calendar_year" value="{{ calendar_year }}">
+                        <input type="hidden" name="show_form" value="1">
+                        {% if selected_budget_exists and not editing_budget %}
+                        <div class="field" id="budget-edit-field" hidden>
+                            <label for="budget">Budget amount (<span data-currency-code>USD</span>)</label>
+                            <input type="number" id="budget" name="budget" min="0" step="0.01" placeholder="0.00" value="{{ budget_amount }}" disabled required>
+                        </div>
+                        <input type="hidden" name="edit" value="1">
+                        {% else %}
+                        <div class="field" id="budget-edit-field">
+                            <label for="budget">Budget amount (<span data-currency-code>USD</span>)</label>
+                            <input type="number" id="budget" name="budget" min="0" step="0.01" placeholder="0.00" value="{{ budget_amount }}" required>
+                        </div>
+                        {% endif %}
+                        <div class="form-actions">
+                            {% if selected_budget_exists %}
+                                {% if editing_budget %}
+                                <button class="btn" type="submit" name="action" value="edit">Save</button>
+                                <a class="btn secondary" href="/budget?month={{ selected_month }}&amp;show_form=1">Cancel</a>
+                                {% else %}
+                                <a class="btn" id="edit-budget-button" href="/budget?month={{ selected_month }}&amp;show_form=1&amp;edit=1">Edit</a>
+                                <button class="btn" id="save-budget-button" type="submit" name="action" value="edit" hidden>Save</button>
+                                <a class="btn secondary" id="cancel-budget-button" href="/budget?month={{ selected_month }}&amp;show_form=1" hidden>Cancel</a>
+                                {% endif %}
+                            {% else %}
+                            <button class="btn" type="submit" name="action" value="save">Save budget</button>
+                            {% endif %}
+                        </div>
+                    </form>
+                    {% if selected_budget_exists %}
+                    <form class="budget-add-form" method="post">
+                        <input type="hidden" name="month" value="{{ selected_month }}">
+                        <input type="hidden" name="calendar_year" value="{{ calendar_year }}">
+                        <input type="hidden" name="show_form" value="1">
+                        <h3>Add money to this month</h3>
+                        <p class="intro">Increase the saved budget by an additional amount.</p>
+                        <div class="field">
+                            <label for="add-amount">Amount to add (<span data-currency-code>USD</span>)</label>
+                            <input type="number" id="add-amount" name="add_amount" min="0.01" step="0.01" placeholder="0.00" value="{{ add_amount }}" required>
+                        </div>
+                        <button class="btn" type="submit" name="action" value="add">Add money</button>
+                    </form>
+                    {% endif %}
+                </section>
+                {% else %}
+                <section class="budget-card budget-select-prompt" aria-labelledby="budget-select-title">
+                    <h2 id="budget-select-title">Select a month</h2>
+                    <p class="intro">Choose a month from the calendar to view or edit its budget.</p>
+                </section>
+                {% endif %}
+                <section class="budget-calendar" aria-labelledby="budget-calendar-title">
+                    <div class="calendar-heading">
+                        <h2 id="budget-calendar-title">Budget calendar</h2>
+                        <nav class="calendar-navigation" aria-label="Choose calendar year">
+                            {% if calendar_year > 1 %}
+                            <a href="/budget?month={{ selected_month }}&amp;calendar_year={{ calendar_year - 1 }}{% if show_budget_form %}&amp;show_form=1{% endif %}" aria-label="Previous year">‹</a>
+                            {% endif %}
+                            <span>{{ calendar_year }}</span>
+                            {% if calendar_year < 9999 %}
+                            <a href="/budget?month={{ selected_month }}&amp;calendar_year={{ calendar_year + 1 }}{% if show_budget_form %}&amp;show_form=1{% endif %}" aria-label="Next year">›</a>
+                            {% endif %}
+                        </nav>
+                    </div>
+                    <div class="month-grid">
+                        {% for month in calendar_months %}
+                        <a class="calendar-month{% if month.amount is not none %} has-budget{% endif %}{% if show_budget_form and month.key == selected_month %} is-selected{% endif %}" href="/budget?month={{ month.key }}&amp;show_form=1" aria-label="{{ month.name }} {{ calendar_year }}{% if month.amount is not none %}, budget {{ month.amount }}{% else %}, no budget saved{% endif %}">
+                            <span class="calendar-month-name">{{ month.name }}</span>
+                            {% if month.amount is not none %}
+                            <span class="calendar-status">Budget added</span>
+                            <span class="calendar-amount" data-currency-amount="{{ month.amount }}">{{ month.amount }}</span>
+                            {% else %}
+                            <span class="calendar-status">No budget</span>
+                            {% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <p class="budget-calendar-note">Select a month to view or update its budget. Saved amounts use the selected display currency.</p>
+                </section>
+            </div>
+            <section class="budget-history" aria-labelledby="budget-history-title">
+                <h2 id="budget-history-title">Saved monthly budgets</h2>
+                {% if budgets %}
+                <ul class="budget-list">
+                    {% for budget in budgets %}
+                    <li>
+                        <a class="budget-edit-link" href="/budget?month={{ budget.month }}&amp;show_form=1">Edit {{ budget.month }}</a>
+                        <strong data-currency-amount="{{ budget.amount }}">{{ budget.amount }}</strong>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-history">No budgets have been saved yet.</p>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='currency.js') }}"></script>
+    <script>
+        const editBudgetButton = document.getElementById('edit-budget-button');
+        if (editBudgetButton) {
+            editBudgetButton.addEventListener('click', event => {
+                event.preventDefault();
+                const editField = document.getElementById('budget-edit-field');
+                const amountInput = editField.querySelector('input');
+                amountInput.disabled = false;
+                editField.hidden = false;
+                document.getElementById('save-budget-button').hidden = false;
+                document.getElementById('cancel-budget-button').hidden = false;
+                editBudgetButton.hidden = true;
+                amountInput.focus();
+            });
+        }
+        const cancelBudgetButton = document.getElementById('cancel-budget-button');
+        if (cancelBudgetButton) {
+            cancelBudgetButton.addEventListener('click', event => {
+                event.preventDefault();
+                const editField = document.getElementById('budget-edit-field');
+                const amountInput = editField.querySelector('input');
+                amountInput.value = amountInput.defaultValue;
+                amountInput.disabled = true;
+                editField.hidden = true;
+                document.getElementById('save-budget-button').hidden = true;
+                cancelBudgetButton.hidden = true;
+                editBudgetButton.hidden = false;
+            });
+        }
+    </script>
+</body>
+</html>

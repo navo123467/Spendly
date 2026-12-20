@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add an Expense — Spendly</title>
+
+    <style>
+        :root {
+            --ink: #1f2c24;
+            --muted: #87928a;
+            --green: #c9f36a;
+            --dark: #20342a;
+            --line: #edf0eb;
+            --bg: #f6f7f3;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px "Segoe UI", Arial, sans-serif;
+        }
+
+        .layout {
+            max-width: 1440px;
+            min-height: 100vh;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+        }
+
+        aside {
+            background: white;
+            border-right: 1px solid var(--line);
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            padding: 0 12px 42px;
+        }
+
+        .brand span {
+            display: inline-grid;
+            place-items: center;
+            background: var(--green);
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            margin-right: 8px;
+        }
+
+        .caption {
+            padding: 0 12px 12px;
+            color: #a0aaa3;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav { display: grid; gap: 5px; }
+
+        .nav a {
+            padding: 12px;
+            border-radius: 10px;
+            color: #78847c;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav a:hover,
+        .nav a.current {
+            background: #f2f5ee;
+            color: var(--ink);
+        }
+
+        .nav a span {
+            display: inline-block;
+            width: 25px;
+            font-size: 16px;
+        }
+
+        main {
+            min-width: 0;
+            padding: 33px 44px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 34px;
+            color: #8a958d;
+            font-size: 12px;
+        }
+
+        .topbar b { color: #39473e; }
+
+        .home-link {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #e8ede7;
+            border-radius: 10px;
+            background: white;
+            color: #58645c;
+            text-decoration: none;
+        }
+
+        .hello {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #8c978f;
+            font-size: 11px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 29px;
+            letter-spacing: -1.3px;
+        }
+
+        .form-card {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: white;
+        }
+
+        .expense-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .expense-row {
+            display: grid;
+            grid-template-columns: 1.5fr .7fr .8fr;
+            gap: 14px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .expense-row.is-entering {
+            animation: settle-in 500ms cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        @keyframes settle-in {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dfe7df;
+            border-radius: 9px;
+            background: white;
+            color: var(--ink);
+            font: inherit;
+            outline: none;
+        }
+
+        textarea { min-height: 48px; resize: vertical; }
+
+        input:focus,
+        textarea:focus {
+            border-color: #a4cf56;
+            box-shadow: 0 0 0 3px rgb(201 243 106 / 22%);
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+        }
+
+        button,
+        .btn {
+            padding: 12px 15px;
+            border: 0;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            border: 1px solid #e8ede7;
+            background: white;
+            color: #455249;
+        }
+
+        button[type="submit"],
+        #submit-button {
+            background: var(--green);
+            color: var(--ink);
+        }
+
+        button:disabled { opacity: .6; cursor: not-allowed; }
+
+        .expense-row .delete-expense {
+            grid-column: 1 / -1;
+            justify-self: end;
+            padding: 8px 14px;
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        #message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        #message.success {
+            display: block;
+            background: #f2f7e9;
+            color: #4d7a31;
+        }
+
+        #message.error {
+            display: block;
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        @media (max-width: 680px) {
+            .layout { display: block; }
+            aside { display: none; }
+            main { padding: 19px 14px; }
+            .expense-row { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+            button { width: 100%; }
+        }
+
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root) { animation: page-exit 260ms cubic-bezier(.4, 0, .2, 1) both; }
+        ::view-transition-new(root) { animation: page-enter 420ms cubic-bezier(.22, .75, .2, 1) both; }
+        @keyframes page-exit { to { opacity: 0; transform: translateY(-6px) scale(.995); } }
+        @keyframes page-enter { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .expense-row.is-entering { animation: none; }
+            ::view-transition-old(root),
+            ::view-transition-new(root) { animation: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='currency.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+
+<body>
+    <div class="layout">
+        <aside>
+            <div class="brand"><span>↗</span>spendly</div>
+            <div class="caption">Workspace</div>
+
+            <nav class="nav">
+                <a href="/"><span>▦</span>Overview</a>
+                <a class="current" href="/transactions"><span>⇄</span>Transactions</a>
+                <a href="/budget"><span>◉</span>Budgets</a>
+            </nav>
+        </aside>
+
+        <main>
+            <header class="topbar">
+                <div>Workspace &nbsp;/&nbsp; <b>Transactions</b></div>
+                <div class="top-actions">
+                    <label class="currency-picker" title="Changes display only; amounts are not converted">
+                        <span class="currency-picker-label">Currency</span>
+                        <select id="currency-selector" aria-label="Display currency; amounts are not converted">
+                            <option value="USD">USD</option>
+                            <option value="LKR">LKR</option>
+                        </select>
+                    </label>
+                    <a class="home-link" href="/" aria-label="Go to home page" title="Home">⌂</a>
+                </div>
+            </header>
+
+            <section class="hello">
+                <div>
+                    <p class="eyebrow">EXPENSE TRACKER</p>
+                    <h1>Add an expense</h1>
+                </div>
+            </section>
+
+            <form class="form-card" id="expense-form">
+                <div class="expense-list" id="expense-list">
+                    <div class="expense-row">
+                        <div class="field">
+                            <label for="description-1">Description</label>
+                            <textarea id="description-1" name="description"
+                                placeholder="What was this expense for?" required></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="amount-1">Amount</label>
+                            <input id="amount-1" name="amount" type="number"
+                                min="0.01" step="0.01" inputmode="decimal"
+                                placeholder="0.00" required>
+                            <span class="field-hint">Display currency: <span data-currency-code>USD</span> (no conversion)</span>
+                        </div>
+
+                        <div class="field">
+                            <label for="date-1">Date</label>
+                            <input id="date-1" name="date" type="date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="secondary" id="add-expense" type="button">
+                        + Add expense
+                    </button>
+                    <button id="submit-button" type="submit">
+                        Save expenses
+                    </button>
+                </div>
+
+                <div id="message" role="status" aria-live="polite"></div>
+            </form>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='currency.js') }}"></script>
+    <script>
+        const expenseList = document.getElementById("expense-list");
+        const form = document.getElementById("expense-form");
+        const submitButton = document.getElementById("submit-button");
+        const message = document.getElementById("message");
+        let expenseCount = 1;
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = type;
+        }
+
+        document.getElementById("add-expense").addEventListener("click", () => {
+            expenseCount += 1;
+            const row = document.createElement("div");
+            row.className = "expense-row is-entering";
+
+            row.innerHTML = `
+                <div class="field">
+                    <label for="description-${expenseCount}">Description</label>
+                    <textarea id="description-${expenseCount}" name="description"
+                        placeholder="What was this expense for?" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="amount-${expenseCount}">Amount</label>
+                    <input id="amount-${expenseCount}" name="amount" type="number"
+                        min="0.01" step="0.01" placeholder="0.00" required>
+                    <span class="field-hint">Display currency: <span data-currency-code>${window.spendlyCurrency.code}</span> (no conversion)</span>
+                </div>
+                <div class="field">
+                    <label for="date-${expenseCount}">Date</label>
+                    <input id="date-${expenseCount}" name="date" type="date" required>
+                </div>
+            `;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-expense";
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", () => row.remove());
+            row.appendChild(deleteButton);
+            expenseList.appendChild(row);
+
+            row.addEventListener("animationend", () => {
+                row.classList.remove("is-entering");
+            }, { once: true });
+
+            row.querySelector("textarea").focus();
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const expenses = [...expenseList.querySelectorAll(".expense-row")].map(row => ({
+                description: row.querySelector('[name="description"]').value.trim(),
+                amount: row.querySelector('[name="amount"]').value,
+                date: row.querySelector('[name="date"]').value
+            }));
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Saving...";
+            showMessage("Saving your expenses...", "success");
+
+            try {
+                const response = await fetch("/expenses", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ expenses })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showMessage(
+                        `${result.message}. Total saved: ${result.count}`,
+                        "success"
+                    );
+                    form.reset();
+
+                    expenseList.querySelectorAll(".expense-row").forEach((row, index) => {
+                        if (index !== 0) row.remove();
+                    });
+                } else {
+                    showMessage(result.error || "Failed to save expenses.", "error");
+                }
+            } catch (error) {
+                showMessage("Unable to connect to the server. Please try again.", "error");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Save expenses";
+            }
+        });
+    </script>
+</body>
+</html>
