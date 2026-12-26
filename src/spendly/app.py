@@ -4,30 +4,21 @@ import os
 import sqlite3
 from datetime import date
 from decimal import Decimal, InvalidOperation
-from flask_sqlalchemy import SQLAlchemy
+from pathlib import Path
 from flask import jsonify, request
 
 
 app = fl.Flask(__name__)
 
-DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "expenses.db")
-DATABASE_URI = f"sqlite:///{DATABASE_PATH.replace(os.sep, '/')}"
-BUDGET_DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "budgets.db")
+APP_DATA_DIRECTORY = os.environ.get(
+    "SPENDLY_DATA_DIR",
+    str(Path(__file__).resolve().parents[2]),
+)
+os.makedirs(APP_DATA_DIRECTORY, exist_ok=True)
+DATABASE_PATH = os.path.join(APP_DATA_DIRECTORY, "expenses.db")
+BUDGET_DATABASE_PATH = os.path.join(APP_DATA_DIRECTORY, "budgets.db")
 MAX_BUDGET_AMOUNT = Decimal("9999999999.99")
 MAX_BUDGET_CENTS = int(MAX_BUDGET_AMOUNT * 100)
-
-app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URI
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-db = SQLAlchemy()
-db.init_app(app)
-
-class Expense(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    description = db.Column(db.String(150), nullable=False)
-    amount = db.Column(db.Numeric(12, 2), nullable=False)
-    date = db.Column(db.Date, nullable=False)
-
 
 def get_db():
     connection = sqlite3.connect(DATABASE_PATH)
@@ -540,4 +531,4 @@ def show_expenses():
     return fl.render_template("show_expenses.html", expenses=expenses)
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
